@@ -1,14 +1,59 @@
-### CatchWord (Java)
+<h1>
+  <img src="resources/imgs/Start.jpg" alt="Catch Word!" width="180" align="middle">
+  한글 단어 맞추기 게임
+</h1>
 
-Java와 Swing으로 만든 오프라인 한글 단어 맞추기 데스크톱 게임입니다. 섞여 있는 글자 버튼을 순서대로 눌러 목표 단어를 완성합니다. 단어 길이와 격자 크기로 난이도(1~5단계)가 나뉘고, 3단계부터는 화면이 어두워지거나 글자가 잠기는 장애물이 나옵니다. 화면의 글자는 모두 한국어입니다.
+**CatchWord (워드캐쳐)**
+<br>
+2024학년도 2학기 객체지향프로그래밍 팀 프로젝트
+<br>
+Java와 Swing으로 만든 오프라인 데스크톱 게임으로, 섞여 있는 글자 버튼을 순서대로 눌러 **제한 시간 안에 목표 단어를 완성하는 게임**입니다. 화면의 글자는 모두 한국어입니다.
 
-### 사용 기술
+## 1. 주요 기능
 
-- Java 17, Swing (`java.desktop` 모듈, 별도 라이브러리 없음)
-- 저장: 프로젝트 폴더 안의 텍스트 파일 (`data\`)
-- 개발 환경: Eclipse (프로젝트 설정 파일 포함)
+**회원, 기록**
+- 회원가입, 로그인, 로그아웃
+- 사용자별 최고 점수와 최고 레벨 저장, 랭킹 순위표
 
-### 실행 방법
+**게임**
+- 단어 길이와 격자 크기로 나뉘는 난이도 1~5단계
+- 일시정지, 힌트, 시간 추가 아이템
+- 3단계부터 나오는 장애물: 화면 암전, 글자 잠금
+
+**데이터**
+- 3~7글자 단어 180개를 `data/words.txt`에서 읽습니다.
+- 계정과 기록은 텍스트 파일에 저장하며 서버로 보내지 않습니다.
+
+## 2. 기술 스택
+
+**Language / UI**<br>
+![Java](https://img.shields.io/badge/Java%2017-007396?style=for-the-badge&logo=openjdk&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-5382A1?style=for-the-badge)
+
+**저장**<br>
+![Text File](https://img.shields.io/badge/Text%20File-555555?style=for-the-badge)
+
+**개발 환경**<br>
+![Eclipse](https://img.shields.io/badge/Eclipse-2C2255?style=for-the-badge&logo=eclipseide&logoColor=white)
+
+`java.desktop` 모듈만 사용하며 별도 라이브러리는 없습니다.
+
+## 3. 시스템 아키텍처
+
+<p align="center">
+  <img src="docs/images/architecture.png" alt="CatchWord 시스템 아키텍처" width="100%">
+</p>
+
+`GameManager`가 로그인과 메인 화면 흐름을 관리하고, 선택한 난이도로 게임 화면을 실행합니다. 단어 목록, 계정, 기록은 `data/` 폴더의 텍스트 파일을 사용합니다.
+
+| 구성 | 하는 일 |
+| --- | --- |
+| login | 시작, 로그인, 회원가입 화면 |
+| main | 실행 진입점, 메인 메뉴, 계정과 기록 관리 |
+| game | 타이머, 라운드, 아이템, 장애물, 결과 화면 |
+| data | 단어 목록, 계정, 기록 파일 |
+
+## 4. 실행 방법
 
 **1. JDK 설치**
 
@@ -29,6 +74,33 @@ java -cp bin main.GameManager
 ```
 이미지와 데이터 파일을 상대경로로 읽으므로 반드시 프로젝트 맨 위 폴더에서 실행해야 합니다. Eclipse에서는 프로젝트를 가져온 뒤 `GameManager`를 실행하면 됩니다.
 `data\player.txt`, `data\record.txt`가 없으면 처음 실행할 때 빈 파일이 만들어집니다.
+
+## 5. 프로젝트 구조
+
+```
+KGUCatchWordGame/
+├── README.md
+├── docs/
+│   └── images/                      # architecture.png
+├── src/
+│   ├── main/                        # 실행 진입점, 메인 창과 메뉴, 계정과 기록
+│   │   ├── GameManager.java         #   로그인과 메인 화면 흐름, 파일 읽기와 쓰기
+│   │   ├── MainFrame.java           #   메인 창
+│   │   ├── MainMenu.java            #   사용자 정보, 랭킹, 게임설명, 난이도 선택
+│   │   ├── Player.java              #   계정 정보
+│   │   └── PlayerRecord.java        #   최고 점수와 최고 레벨
+│   ├── login/                       # 시작, 로그인, 회원가입 화면
+│   ├── game/
+│   │   ├── Catchword.java           #   게임 본체 (타이머, 라운드, 아이템, 장애물)
+│   │   ├── Difficulty.java          #   단계별 설정값
+│   │   ├── ScorePanel.java          #   결과 화면
+│   │   └── Button.java              #   글자 버튼 모양 (벽돌 이미지)
+│   └── module-info.java             # 모듈 선언
+├── resources/imgs/                  # 화면 배경과 아이콘 이미지
+└── data/                            # 단어 목록, 계정, 기록 파일과 형식 예시
+```
+
+## 6. 게임 방법
 
 ### 조작법
 
@@ -74,7 +146,7 @@ java -cp bin main.GameManager
 - 최고 기록은 점수가 오르면 점수와 레벨을 함께 갱신하고, 점수가 같으면 레벨이 더 높을 때만 레벨을 갱신합니다.
 - 랭킹은 최고 점수가 높은 순이고, 같으면 레벨이 높은 순입니다. 점수와 레벨이 모두 0인 사용자는 표시하지 않습니다.
 
-### 저장 위치
+## 7. 저장 위치
 
 계정과 기록은 `data\` 폴더의 텍스트 파일에 저장됩니다. 서버로 보내지는 데이터는 없습니다.
 
@@ -84,25 +156,7 @@ java -cp bin main.GameManager
 
 `player.txt`와 `record.txt`는 실행하면서 바뀌는 사용자 데이터라서 `.gitignore`에 들어 있습니다. 형식은 `player.sample.txt`, `record.sample.txt`를 참고하세요. 기록을 초기화하려면 `record.txt`를 삭제하세요. 계정까지 지우려면 `player.txt`도 삭제하면 됩니다.
 
-### 폴더 구조
-
-```
-src\main\GameManager.java     실행 진입점, 로그인과 메인 화면 흐름, 파일 읽기와 쓰기
-src\main\MainFrame.java       메인 창
-src\main\MainMenu.java        메뉴 화면 (사용자 정보, 랭킹, 게임설명, 난이도 선택)
-src\main\Player.java          계정 정보
-src\main\PlayerRecord.java    최고 점수와 최고 레벨
-src\login\                    시작, 로그인, 회원가입 화면 (StartFrame, LoginFrame, JoinFrame)
-src\game\Catchword.java       게임 본체 (타이머, 라운드, 아이템, 장애물)
-src\game\Difficulty.java      단계별 설정값
-src\game\ScorePanel.java      결과 화면
-src\game\Button.java          글자 버튼 모양 (벽돌 이미지)
-src\module-info.java          모듈 선언
-resources\imgs\               화면 배경과 아이콘 이미지
-data\                         단어 목록, 계정, 기록 파일과 형식 예시
-```
-
-### 알려진 한계
+## 8. 알려진 한계
 
 - 비밀번호가 `player.txt`에 암호화 없이 저장되고, 입력할 때도 화면에 그대로 보입니다. 연습용으로만 쓰세요.
 - ID와 비밀번호에 공백이나 탭을 넣으면 파일을 읽을 때 깨집니다.
